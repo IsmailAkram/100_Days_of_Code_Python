@@ -7,31 +7,33 @@ import pyperclip
 # ---------------------------- PASSWORD GENERATOR ------------------------------- #
 #Password Generator Project (repurposed from Day 5's Pass Generator project and remixed with Day 26's List Comprehension lessons)
 def generate_password():
-    password_entry.delete(0, 'end')
+    password_entry.delete(0, 'end') # clear prior entry
 
+    # pooled together letters, numbers, and symbols into a comprehensive list, including randint selection for lengths
     pools = {
         "letters": (list(string.ascii_letters), randint(8, 10)),
         "symbols": (list("!#$%&()*+"), randint(2,4)),
         "numbers": (list(string.digits), randint(2,4))
     }
 
+    # generating password and assembling into a list
     password_list = [
         choice(chars)
-        for chars, count in pools.values()
+        for chars, count in pools.values() #chars being the letter/number/symbol and count being the randint
         for _ in range(count)
     ]
 
     shuffle(password_list)
 
-    password = "".join(password_list)
+    password = "".join(password_list) # assemble
     # for char in password_list:
     #   password += char
 
     # print(f"Your password is: {password}")
-    password_entry.insert(0, password)
-    pyperclip.copy(password) # clipboard
+    password_entry.insert(0, password) # append new entry 
+    pyperclip.copy(password) # save to clipboard
 
-# ---------------------------- SAVE PASSWORD ------------------------------- #
+# ---------------------------- SAVE WEBISTE/EMAIL/PASSWORD ------------------------------- #
 def save():
         website = website_entry.get()
         email = email_entry.get()
@@ -47,7 +49,7 @@ def save():
                                                                   f"\nIs this ok to save?")
 
             if is_ok:
-                with open("data.txt", "a") as f:
+                with open("data.txt", "a") as f: # store in data.txt file
                     f.write(f"{website} | {email} | {password}\n")
                     website_entry.delete(0, 'end')
                     # email_entry.delete(0, 'end')
