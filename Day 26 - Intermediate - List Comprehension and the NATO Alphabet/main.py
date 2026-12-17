@@ -33,7 +33,15 @@ print(phonetics_dict)
 
 #TODO 2. Create a list of the phonetic code words from a word that the user inputs.
 
-word = input("Please input a word you would like to be translated into NATO phonetics: ").upper()
+#Error Handling added
+def generate_phonetic():
+    word = input("Please input a word you would like to be translated into NATO phonetics: ").upper()
+    try:
+        output_list = [phonetics_dict[letter] for letter in word]
+    except KeyError:
+        print(f"{word} is an invalid entry, please type letters only")
+        generate_phonetic()
+    else:
+        print(output_list)
 
-output_list = [phonetics_dict[letter] for letter in word]
-print(output_list)
+generate_phonetic()
